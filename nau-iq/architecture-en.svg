@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 1060 516" width="1060" height="516" role="img" aria-labelledby="title description">
+  <title id="title">CRM agent architecture</title>
+  <desc id="description">A request from the interface is authorized. LangGraph selects an operation. Reads use MCP tools, while writes require user confirmation.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#000b1e"/>
+      <stop offset="1" stop-color="#180e32"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 7 3.5 0 7Z" fill="#0abdc6"/>
+    </marker>
+    <marker id="write-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 7 3.5 0 7Z" fill="#f479d7"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; }
+    .label { fill: #fff; font-size: 19px; font-weight: 700; }
+    .sub { fill: #c1cce0; font-size: 15px; }
+    .gate { fill: #f9a5e5; font-size: 14px; }
+    .edge { fill: none; stroke: #0abdc6; stroke-width: 2; marker-end: url(#arrow); }
+    .write { stroke: #f479d7; marker-end: url(#write-arrow); }
+  </style>
+  <rect width="1060" height="516" rx="18" fill="url(#background)"/>
+  <path class="edge" d="M324 77H380"/>
+  <path class="edge" d="M680 77H736"/>
+  <path class="edge" d="M886 114V145H350V179"/>
+  <path class="edge write" d="M886 114V145H710V179"/>
+  <path class="edge" d="M350 254V294H460V332"/>
+  <path class="edge write" d="M710 254V294H600V332"/>
+  <path class="edge" d="M530 406V427"/>
+  <text class="gate" x="727" y="286">After confirmation</text>
+  <rect x="24" y="40" width="300" height="74" rx="14" fill="#111934" stroke="#436a9b"/>
+  <text x="44" y="71" class="label">Interface</text>
+  <text x="44" y="96" class="sub">User request</text>
+  <rect x="380" y="40" width="300" height="74" rx="14" fill="#111934" stroke="#436a9b"/>
+  <text x="400" y="71" class="label">Authorization</text>
+  <text x="400" y="96" class="sub">Identity and operation permissions</text>
+  <rect x="736" y="40" width="300" height="74" rx="14" fill="#111934" stroke="#436a9b"/>
+  <text x="756" y="71" class="label">Orchestration</text>
+  <text x="756" y="96" class="sub">LangGraph selects a tool</text>
+  <rect x="190" y="180" width="320" height="74" rx="14" fill="#111934" stroke="#436a9b"/>
+  <text x="210" y="211" class="label">Read</text>
+  <text x="210" y="236" class="sub">Fetch record data</text>
+  <rect x="550" y="180" width="320" height="74" rx="14" fill="#111934" stroke="#f479d7"/>
+  <text x="570" y="211" class="label">Write</text>
+  <text x="570" y="236" class="sub">Preview changes for confirmation</text>
+  <rect x="370" y="332" width="320" height="74" rx="14" fill="#111934" stroke="#436a9b"/>
+  <text x="390" y="363" class="label">MCP tools</text>
+  <text x="390" y="388" class="sub">Call an authorized operation</text>
+  <rect x="370" y="428" width="320" height="66" rx="14" fill="#111934" stroke="#436a9b"/>
+  <text x="390" y="459" class="label">CRM</text>
+  <text x="390" y="484" class="sub">Read or write records</text>
+</svg>
