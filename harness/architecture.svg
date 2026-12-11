@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 730" width="1220" height="730" role="img" aria-label="harness architecture">
+  <!-- Adapted from ulshv/harness docs/imgs/architecture.svg (Apache-2.0). Removed planned deep agents from shipped runtime label. -->
+  <title>harness architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6368"/>
+    </marker>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; }
+      .bg { fill: #ffffff; }
+      .frame { fill: #ffffff; stroke: #c8ccd0; stroke-width: 1.2; }
+      .frame-title { font-size: 13px; font-weight: 700; fill: #3c4043; }
+      .shipped { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 1.6; }
+      .planned { fill: #f8f9fa; stroke: #9aa0a6; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .t { font-size: 15px; font-weight: 600; text-anchor: middle; }
+      .s { font-size: 12px; text-anchor: middle; }
+      .shipped-t { fill: #1b5e20; } .shipped-s { fill: #2e7d32; }
+      .planned-t { fill: #3c4043; } .planned-s { fill: #5f6368; }
+      .edge { fill: none; stroke: #5f6368; stroke-width: 1.5; stroke-linejoin: round; }
+      .dashed { stroke-dasharray: 4 4; }
+      .pill { fill: #ffffff; stroke: #dadce0; stroke-width: 1; }
+      .pill-t { font-size: 12px; fill: #3c4043; text-anchor: middle; }
+      .legend { font-size: 12px; fill: #5f6368; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1220" height="730"/>
+  <!-- clients -->
+  <rect class="frame" x="20" y="20" width="860" height="100" rx="10"/>
+  <text class="frame-title" x="34" y="42">Clients</text>
+  <rect class="shipped" x="60" y="52" width="220" height="52" rx="7"/>
+  <text class="t shipped-t" x="170.0" y="75.0">Chat UI</text>
+  <text class="s shipped-s" x="170.0" y="91.0">React · streaming</text>
+  <rect class="planned" x="340" y="52" width="220" height="52" rx="7"/>
+  <text class="t planned-t" x="450.0" y="75.0">External systems</text>
+  <text class="s planned-s" x="450.0" y="91.0">CRM · messengers</text>
+  <rect class="planned" x="620" y="52" width="220" height="52" rx="7"/>
+  <text class="t planned-t" x="730.0" y="75.0">Admin panel</text>
+  <text class="s planned-s" x="730.0" y="91.0">React · skills · users</text>
+  <!-- harness -->
+  <rect class="frame" x="20" y="160" width="860" height="405" rx="10"/>
+  <text class="frame-title" x="34" y="182">harness · Python · FastAPI + LangGraph</text>
+  <rect class="shipped" x="60" y="200" width="220" height="52" rx="7"/>
+  <text class="t shipped-t" x="170.0" y="223.0">Chat API</text>
+  <text class="s shipped-s" x="170.0" y="239.0">/chat/stream · /chat/invoke</text>
+  <rect class="planned" x="340" y="200" width="220" height="52" rx="7"/>
+  <text class="t planned-t" x="450.0" y="223.0">Webhooks API</text>
+  <text class="s planned-s" x="450.0" y="239.0">OAuth · API keys</text>
+  <rect class="planned" x="620" y="200" width="220" height="52" rx="7"/>
+  <text class="t planned-t" x="730.0" y="223.0">Admin API</text>
+  <text class="s planned-s" x="730.0" y="239.0">CRUD · hot reload</text>
+  <rect class="shipped" x="60" y="282" width="220" height="52" rx="7"/>
+  <text class="t shipped-t" x="170.0" y="305.0">Event pipeline</text>
+  <text class="s shipped-s" x="170.0" y="321.0">translate · terminate · batch</text>
+  <rect class="shipped" x="280" y="362" width="340" height="54" rx="7"/>
+  <text class="t shipped-t" x="450.0" y="386.0">Agent runtime</text>
+  <text class="s shipped-s" x="450.0" y="402.0">ReAct · reasoning</text>
+  <rect class="frame" x="40" y="456" width="816" height="88" rx="10"/>
+  <text class="frame-title" x="54" y="478"></text>
+  <rect class="shipped" x="52" y="474" width="122" height="52" rx="7"/>
+  <text class="t shipped-t" x="113.0" y="497.0">Tools</text>
+  <text class="s shipped-s" x="113.0" y="513.0">built-in</text>
+  <rect class="planned" x="186" y="474" width="122" height="52" rx="7"/>
+  <text class="t planned-t" x="247.0" y="497.0">Plugins</text>
+  <text class="s planned-s" x="247.0" y="513.0">custom tools</text>
+  <rect class="shipped" x="320" y="474" width="122" height="52" rx="7"/>
+  <text class="t shipped-t" x="381.0" y="497.0">MCP client</text>
+  <text class="s shipped-s" x="381.0" y="513.0">streamable HTTP</text>
+  <rect class="planned" x="454" y="474" width="122" height="52" rx="7"/>
+  <text class="t planned-t" x="515.0" y="497.0">Memory</text>
+  <text class="s planned-s" x="515.0" y="513.0">checkpoints</text>
+  <rect class="planned" x="588" y="474" width="122" height="52" rx="7"/>
+  <text class="t planned-t" x="649.0" y="497.0">Skills</text>
+  <text class="s planned-s" x="649.0" y="513.0">dictionaries</text>
+  <rect class="planned" x="722" y="474" width="122" height="52" rx="7"/>
+  <text class="t planned-t" x="783.0" y="497.0">Knowledge</text>
+  <text class="s planned-s" x="783.0" y="513.0">RAG</text>
+  <!-- auth -->
+  <rect class="frame" x="930" y="160" width="270" height="322" rx="10"/>
+  <text class="frame-title" x="944" y="182">auth · Go</text>
+  <rect class="planned" x="946" y="196" width="238" height="46" rx="7"/>
+  <text class="t planned-t" x="1065.0" y="216.0">Login</text>
+  <text class="s planned-s" x="1065.0" y="232.0">argon2id · sessions</text>
+  <rect class="planned" x="946" y="252" width="238" height="46" rx="7"/>
+  <text class="t planned-t" x="1065.0" y="272.0">EdDSA JWT + JWKS</text>
+  <text class="s planned-s" x="1065.0" y="288.0">refresh rotation</text>
+  <rect class="planned" x="946" y="308" width="238" height="46" rx="7"/>
+  <text class="t planned-t" x="1065.0" y="328.0">Service tokens</text>
+  <text class="s planned-s" x="1065.0" y="344.0">OAuth · API keys</text>
+  <rect class="planned" x="946" y="364" width="238" height="46" rx="7"/>
+  <text class="t planned-t" x="1065.0" y="384.0">RBAC · tenants</text>
+  <text class="s planned-s" x="1065.0" y="400.0">roles · isolation</text>
+  <rect class="planned" x="946" y="420" width="238" height="46" rx="7"/>
+  <text class="t planned-t" x="1065.0" y="440.0">SSO</text>
+  <text class="s planned-s" x="1065.0" y="456.0">OIDC</text>
+  <!-- external services -->
+  <rect class="shipped" x="24" y="600" width="160" height="56" rx="7"/>
+  <text class="t shipped-t" x="104.0" y="625.0">LLM providers</text>
+  <text class="s shipped-s" x="104.0" y="641.0">DeepSeek · RouterAI</text>
+  <rect class="shipped" x="296" y="600" width="170" height="56" rx="7"/>
+  <text class="t shipped-t" x="381.0" y="625.0">MCP servers</text>
+  <text class="s shipped-s" x="381.0" y="641.0">external tools</text>
+  <rect class="planned" x="495" y="600" width="190" height="56" rx="7"/>
+  <text class="t planned-t" x="590.0" y="625.0">Langfuse</text>
+  <text class="s planned-s" x="590.0" y="641.0">traces · evals</text>
+  <rect class="planned" x="720" y="600" width="180" height="56" rx="7"/>
+  <text class="t planned-t" x="810.0" y="625.0">Postgres</text>
+  <text class="s planned-s" x="810.0" y="641.0">pgvector · threads</text>
+  <rect class="planned" x="1010" y="600" width="180" height="56" rx="7"/>
+  <text class="t planned-t" x="1100.0" y="625.0">Identity provider</text>
+  <text class="s planned-s" x="1100.0" y="641.0">SSO</text>
+  <!-- edges -->
+  <path class="edge" d="M 170 104 L 170 198" marker-end="url(#arrow)"/>
+  <rect class="pill" x="152.2" y="140" width="35.6" height="20" rx="10"/>
+  <text class="pill-t" x="170" y="154">SSE</text>
+  <path class="edge" d="M 450 104 L 450 198" marker-end="url(#arrow)"/>
+  <rect class="pill" x="371.0" y="140" width="158.0" height="20" rx="10"/>
+  <text class="pill-t" x="450" y="154">webhooks · callbacks</text>
+  <path class="edge" d="M 730 104 L 730 198" marker-end="url(#arrow)"/>
+  <rect class="pill" x="708.6" y="140" width="42.8" height="20" rx="10"/>
+  <text class="pill-t" x="730" y="154">REST</text>
+  <path class="edge" d="M 170 252 L 170 280" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 170 334 L 170 389 L 278 389" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 450 252 L 450 360" marker-end="url(#arrow)"/>
+  <rect class="pill" x="410.6" y="296" width="78.8" height="20" rx="10"/>
+  <text class="pill-t" x="450" y="310">async run</text>
+  <path class="edge" d="M 450 416 L 450 440"/>
+  <path class="edge" d="M 30 440 L 783 440"/>
+  <path class="edge" d="M 113 440 L 113 472" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 247 440 L 247 472" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 381 440 L 381 472" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 515 440 L 515 472" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 649 440 L 649 472" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 783 440 L 783 472" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 30 440 L 30 580 L 104 580 L 104 598" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 840 226 L 866 226 L 866 500 L 858 500" marker-end="url(#arrow)"/>
+  <rect class="pill" x="739.0" y="290" width="122.0" height="20" rx="10"/>
+  <text class="pill-t" x="800" y="304">manage · ingest</text>
+  <path class="edge" d="M 381 526 L 381 598" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 515 526 L 515 550"/>
+  <path class="edge" d="M 649 526 L 649 550"/>
+  <path class="edge" d="M 783 526 L 783 550"/>
+  <path class="edge" d="M 515 550 L 810 550"/>
+  <path class="edge" d="M 810 550 L 810 598" marker-end="url(#arrow)"/>
+  <path class="edge dashed" d="M 590 565 L 590 598" marker-end="url(#arrow)"/>
+  <rect class="pill" x="529.0" y="570" width="122.0" height="20" rx="10"/>
+  <text class="pill-t" x="590" y="584">traces · scores</text>
+  <path class="edge" d="M 880 70 L 1065 70 L 1065 158" marker-end="url(#arrow)"/>
+  <rect class="pill" x="918.2" y="60" width="107.6" height="20" rx="10"/>
+  <text class="pill-t" x="972" y="74">login · OAuth</text>
+  <path class="edge dashed" d="M 930 190 L 882 190" marker-end="url(#arrow)"/>
+  <rect class="pill" x="884.6" y="164" width="42.8" height="20" rx="10"/>
+  <text class="pill-t" x="906" y="178">JWKS</text>
+  <path class="edge" d="M 1100 482 L 1100 598" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 980 482 L 980 628 L 902 628" marker-end="url(#arrow)"/>
+  <!-- legend -->
+  <rect class="shipped" x="24" y="690" width="26" height="16" rx="4"/>
+  <text class="legend" x="58" y="703">shipped</text>
+  <rect class="planned" x="140" y="690" width="26" height="16" rx="4"/>
+  <text class="legend" x="174" y="703">planned</text>
+  <text class="legend" x="1196" y="703" text-anchor="end">github.com/ulshv/harness</text>
+</svg>
